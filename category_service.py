@@ -6,6 +6,7 @@ category_bp = Blueprint('category_bp', __name__)
 @category_bp.route('/categories', methods=['GET'])
 def get_categories():
     categories = Category.query.all()
+    
     return jsonify([{"id": c.categoryId, "name": c.categoryName} for c in categories])
 
 @category_bp.route('/categories', methods=['POST'])

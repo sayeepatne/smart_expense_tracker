@@ -26,10 +26,13 @@ def view_expenses():
     month = request.args.get('month')
     
     query = Expense.query.filter_by(userId=user_id)
+    #SELECT * FROM expense WHERE userId = 1
     if year:
         query = query.filter(extract('year', Expense.expense_date) == year)
     if month:
         query = query.filter(extract('month', Expense.expense_date) == month)
     
     results = query.all()
+    #(Final Execution): SELECT id, amount, expense_date, description, userId, categoryId 
+    # FROM expense WHERE userId = 1 AND YEAR(expense_date) = 2023 AND MONTH(expense_date) = 10;
     return jsonify([{"id": e.id, "amount": float(e.amount), "date": str(e.expense_date)} for e in results])
